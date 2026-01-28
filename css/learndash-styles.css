@@ -1,0 +1,347 @@
+/**
+ * LearnDash Custom Styles
+ *
+ * Custom CSS overrides for LearnDash LMS styling.
+ * These styles customize the appearance of courses, progress bars, buttons,
+ * quizzes, and the course dashboard.
+ *
+ * INSTALLATION:
+ * Option 1: Copy this entire file's contents into your child theme's style.css
+ * Option 2: Enqueue this as a separate stylesheet (see README.md for code)
+ *
+ * IMPORTANT - COLOR VARIABLE:
+ * This CSS uses an Elementor global color variable: var(--e-global-color-1526951)
+ * 
+ * You have two options:
+ * 1. Find/replace all instances of "var(--e-global-color-1526951)" with your brand color
+ *    Example: Replace with "#0E093A" or "var(--your-color-variable)"
+ * 
+ * 2. Create a matching global color in Elementor:
+ *    - Go to Elementor > Site Settings > Global Colors
+ *    - Create a new color that generates this variable name
+ *    - Or note your existing primary color's variable name and replace below
+ *
+ * TYPOGRAPHY VARIABLES:
+ * This CSS uses Elementor's "Accent" typography variables:
+ *   - --e-global-typography-accent-font-size
+ *   - --e-global-typography-accent-line-height
+ *   - --e-global-typography-accent-font-family
+ *   - --e-global-typography-accent-font-weight
+ *
+ * These should work automatically if you have typography styles set up in Elementor.
+ * If not, replace with specific values (e.g., font-size: 14px).
+ *
+ * @package LearnDash_Customizations
+ * @since 1.0.0
+ */
+
+/* ==========================================================================
+   LearnDash Styling
+   ========================================================================== */
+
+/* -----------------------------------------------------------------------------
+   Profile Email Field
+   -------------------------------------------------------------------------- */
+.ld-profile-email-field {
+	font-size: 12px;
+	line-height: 14px;
+	margin-bottom: 5px;
+	padding: 0px 5px;
+}
+
+.ld-profile-email-field a {
+	font-size: 12px !important;
+	line-height: 14px !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Course Status Labels & Segments
+   -------------------------------------------------------------------------- */
+/* Hide the status action label */
+.ld-course-status-seg-action .ld-course-status-label {
+	display: none !important;
+}
+
+/* Brand logo link cursor */
+.ld-brand-logo a {
+	cursor: pointer !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Course Card Styling
+   -------------------------------------------------------------------------- */
+/* Course ribbon triangle (before pseudo-element) */
+.ld-course-list-items .ld_course_grid .thumbnail.course .ribbon:before {
+	border-top: 4px solid var(--e-global-color-1526951) !important;
+	border-right: 4px solid var(--e-global-color-1526951) !important;
+}
+
+/* Course ribbon background */
+.ld-course-list-items .ld_course_grid .thumbnail.course .ribbon {
+	background: var(--e-global-color-1526951) !important;
+	box-shadow: none !important;
+	-moz-box-shadow: none !important;
+	-webkit-box-shadow: none !important;
+	-o-box-shadow: none !important;
+	color: #ffffff !important;
+	text-shadow: none !important;
+}
+
+/* Course title sizing */
+.ld-course-list-items .ld_course_grid h3.entry-title {
+	font-size: 1rem !important;
+	line-height: 1rem !important;
+	margin-bottom: 10px !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Enrolled Status Bar (Custom Class: vr-ld-statusbar)
+   -------------------------------------------------------------------------- */
+.vr-ld-statusbar .learndash-wrapper .ld-course-status.ld-course-status-enrolled {
+	background-color: unset !important;
+	display: inline-flex !important;
+	padding: 0 !important;
+}
+
+.vr-ld-statusbar .ld-progress-bar {
+	display: none !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Progress Bar Styling
+   -------------------------------------------------------------------------- */
+/* Progress percentage text color */
+.learndash-wrapper .ld-progress .ld-progress-heading .ld-progress-stats .ld-progress-percentage {
+	color: var(--e-global-color-1526951) !important;
+	font-weight: 600 !important;
+}
+
+/* Progress bar fill color */
+.learndash-wrapper .ld-progress .ld-progress-bar .ld-progress-bar-percentage {
+	background: var(--e-global-color-1526951) !important;
+}
+
+/* Course progress sending bar */
+.learndash-wrapper .course_progress .sending_progress_bar {
+	background: var(--e-global-color-1526951) !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Table & Item List Styling
+   -------------------------------------------------------------------------- */
+/* Hide table list header */
+.ld-table-list-header {
+	display: none !important;
+}
+
+/* Item list preview border */
+.learndash-wrapper .ld-item-list .ld-item-list-item .ld-item-list-item-preview {
+	border-bottom: 2px solid #e2e7ed !important;
+}
+
+/* Topic list alignment */
+.learndash-wrapper .ld-topic-list.ld-table-list .ld-table-list-item .ld-table-list-item-preview {
+	align-items: center !important;
+}
+
+/* Item name alignment */
+.learndash-wrapper .ld-item-list .ld-item-list-item .ld-item-name {
+	align-items: center !important;
+}
+
+/* Table list items border */
+.learndash-wrapper .ld-table-list .ld-table-list-items {
+	border: none !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Status Indicators
+   -------------------------------------------------------------------------- */
+/* General status styling */
+.learndash-wrapper .ld-status {
+	margin-bottom: 0 !important;
+	border-radius: 0 !important;
+}
+
+/* In-progress status indicator (rotated square) */
+.learndash-wrapper .ld-status-in-progress {
+	background-color: #fff;
+	border-color: var(--e-global-color-1526951) #e2e7ed #e2e7ed var(--e-global-color-1526951);
+	border-style: solid;
+	border-width: 4px;
+	transform: rotate(-45deg);
+}
+
+/* -----------------------------------------------------------------------------
+   Button Text Styling
+   -------------------------------------------------------------------------- */
+.learndash-wrapper:not(.ld-registration__outer-wrapper) .ld-button .ld-text {
+	flex: 1 !important;
+	padding: unset !important;
+	margin: 0 5px;
+}
+
+/* -----------------------------------------------------------------------------
+   Quiz Styling
+   -------------------------------------------------------------------------- */
+/* Quiz question selected/focus state */
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_questionListItem label.is-selected,
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_questionListItem label:focus-within {
+	border-color: #e2e7ed !important;
+}
+
+/* Quiz action buttons (reshow question, restart quiz) */
+.learndash-wrapper .ld-quiz-actions input[name=reShowQuestion],
+.learndash-wrapper .ld-quiz-actions input[name=restartQuiz] {
+	background: var(--e-global-color-1526951) !important;
+}
+
+.learndash-wrapper .ld-quiz-actions input[name=reShowQuestion]:focus,
+.learndash-wrapper .ld-quiz-actions input[name=restartQuiz]:focus {
+	color: #ffffff !important;
+}
+
+/* Quiz button hover states */
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_button_reShowQuestion:hover,
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_button_restartQuiz:hover {
+	background-color: var(--e-global-color-1526951) !important;
+}
+
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_button_reShowQuestion:hover,
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_button_restartQuiz:focus {
+	color: #ffffff !important;
+}
+
+/* Quiz button sizing */
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_button,
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_button2 {
+	display: flex;
+	height: unset !important;
+	line-height: var(--e-global-typography-accent-line-height) !important;
+	max-width: unset !important;
+	padding: 12px 24px !important;
+	white-space: normal;
+	width: 100%;
+	width: auto;
+}
+
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_button2:hover,
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_button:hover {
+	color: #ffffff !important;
+}
+
+/* Quiz button typography */
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_button,
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_button2,
+.learndash-wrapper .wpProQuiz_content .wpProQuiz_certificate a.btn-blue {
+	border-style: none !important;
+	border-radius: 8px 8px 8px 8px !important;
+	font-size: var(--e-global-typography-accent-font-size) !important;
+	line-height: var(--e-global-typography-accent-line-height) !important;
+	font-family: var(--e-global-typography-accent-font-family), Sans-serif !important;
+	font-weight: var(--e-global-typography-accent-font-weight) !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Focus Mode User Menu
+   -------------------------------------------------------------------------- */
+.learndash-wrapper .ld-focus .ld-focus-header .ld-user-menu .ld-text {
+	color: var(--e-global-color-1526951) !important;
+	font-size: .75em;
+	line-height: 1em !important;
+}
+
+.learndash-wrapper .ld-focus .ld-focus-header .ld-user-menu {
+	padding-left: 1em;
+}
+
+/* -----------------------------------------------------------------------------
+   Join/Enroll Button Styling
+   -------------------------------------------------------------------------- */
+.learndash-wrapper:not(.ld-registration__outer-wrapper) #btn-join,
+.learndash-wrapper:not(.ld-registration__outer-wrapper) .btn-join {
+	font-size: var(--e-global-typography-accent-font-size) !important;
+	line-height: var(--e-global-typography-accent-line-height) !important;
+	font-family: var(--e-global-typography-accent-font-family), Sans-serif !important;
+	font-weight: var(--e-global-typography-accent-font-weight) !important;
+	border-style: none !important;
+	border-radius: 8px 8px 8px 8px !important;
+	text-align: center !important;
+	transition: all .3s !important;
+	padding: 12px 24px !important;
+}
+
+/* Join button background (not enrolled state) */
+.learndash-wrapper .ld-course-status.ld-course-status-not-enrolled .ld-course-status-segment.ld-course-status-seg-action .ld-course-status-action input#btn-join {
+	background-color: var(--e-global-color-1526951) !important;
+}
+
+/* Not enrolled status label spacing */
+.learndash-wrapper .ld-course-status.ld-course-status-not-enrolled .ld-course-status-label {
+	margin-bottom: 5px !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Course Grid Button Styling
+   -------------------------------------------------------------------------- */
+.ld-course-list-items .ld_course_grid .btn {
+	padding: 6px 12px;
+	border: none !important;
+	font-size: var(--e-global-typography-accent-font-size) !important;
+	line-height: var(--e-global-typography-accent-line-height) !important;
+	font-family: var(--e-global-typography-accent-font-family), Sans-serif !important;
+	font-weight: var(--e-global-typography-accent-font-weight) !important;
+	border-style: none !important;
+	border-radius: 8px 8px 8px 8px !important;
+	text-align: center !important;
+}
+
+/* Primary button colors */
+.ld-course-list-items .ld_course_grid .btn-primary {
+	color: #ffffff;
+	background-color: var(--e-global-color-1526951) !important;
+	border-color: var(--e-global-color-1526951) !important;
+}
+
+/* -----------------------------------------------------------------------------
+   General LearnDash Buttons
+   -------------------------------------------------------------------------- */
+.learndash-wrapper:not(.ld-registration__outer-wrapper) .ld-button,
+.learndash-wrapper:not(.ld-registration__outer-wrapper) #learndash_mark_complete_button,
+.learndash-wrapper:not(.ld-registration__outer-wrapper) .learndash_mark_complete_button {
+	height: unset !important;
+	line-height: var(--e-global-typography-accent-line-height) !important;
+	max-width: unset !important;
+	padding: 8px !important;
+	border-style: none !important;
+	border-radius: 8px 8px 8px 8px !important;
+	font-size: var(--e-global-typography-accent-font-size) !important;
+	line-height: var(--e-global-typography-accent-line-height) !important;
+	font-family: var(--e-global-typography-accent-font-family), Sans-serif !important;
+	font-weight: var(--e-global-typography-accent-font-weight) !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Profile Quiz Statistics Hover
+   -------------------------------------------------------------------------- */
+.learndash-wrapper #ld-profile .ld-quiz-list .user_statistic:hover {
+	color: var(--e-global-color-1526951) !important;
+}
+
+/* Table list title hover */
+.learndash-wrapper .ld-table-list .ld-table-list-item .ld-table-list-title a:hover {
+	color: var(--e-global-color-1526951) !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Course Dashboard Expanded Items
+   -------------------------------------------------------------------------- */
+/* Remove background from expanded items */
+.learndash-wrapper .ld-item-list .ld-item-list-item .ld-item-list-item-expanded:before {
+	background: unset !important;
+}
+
+/* Remove padding from expanded item contents */
+.learndash-wrapper .ld-item-list .ld-item-list-item .ld-item-list-item-expanded .ld-item-contents {
+	padding: 0 !important;
+}
